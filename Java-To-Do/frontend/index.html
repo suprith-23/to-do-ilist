@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Dockerized To-Do App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page-shell py-4 py-lg-5">
+    <div class="container">
+        <section class="hero-panel mb-4">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-7">
+                    <span class="eyebrow">Java Full Stack + Docker Compose</span>
+                    <h1 class="display-5 fw-bold mb-3">TaskFlow keeps your to-dos clear, fast, and easy to ship.</h1>
+                    <p class="lead mb-0">
+                        A beginner-friendly full stack task manager powered by Spring Boot, MySQL, Bootstrap,
+                        and Dockerized services that work together out of the box.
+                    </p>
+                </div>
+                <div class="col-lg-5">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-label">Total</span>
+                            <strong class="stat-value" id="total-count">0</strong>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Active</span>
+                            <strong class="stat-value" id="active-count">0</strong>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Completed</span>
+                            <strong class="stat-value" id="completed-count">0</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="row g-4">
+            <div class="col-xl-4">
+                <div class="app-card p-4 sticky-lg-top form-card">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h2 class="h4 mb-1" id="form-heading">Add a Task</h2>
+                            <p class="text-secondary small mb-0">Use the form below to create or update tasks.</p>
+                        </div>
+                        <span class="badge text-bg-light border border-secondary-subtle">REST API</span>
+                    </div>
+
+                    <form id="task-form" novalidate>
+                        <div class="mb-3">
+                            <label class="form-label" for="title">Title</label>
+                            <input type="text"
+                                   class="form-control form-control-lg"
+                                   id="title"
+                                   maxlength="120"
+                                   placeholder="Example: Finish Docker setup"
+                                   required>
+                            <div class="invalid-feedback">A task title is required.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="description">Description</label>
+                            <textarea class="form-control"
+                                      id="description"
+                                      rows="5"
+                                      maxlength="600"
+                                      placeholder="Add extra notes for this task..."></textarea>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary btn-lg" type="submit" id="submit-btn">Save Task</button>
+                            <button class="btn btn-outline-secondary" type="button" id="cancel-edit-btn" hidden>Cancel Edit</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-xl-8">
+                <div class="app-card p-4">
+                    <div class="d-flex flex-column flex-md-row gap-3 justify-content-between align-items-md-center mb-4">
+                        <div>
+                            <h2 class="h4 mb-1">Your Tasks</h2>
+                            <p class="text-secondary small mb-0">Search, filter, complete, edit, or delete from one clean dashboard.</p>
+                        </div>
+                        <div class="search-shell">
+                            <input type="search" id="search-input" class="form-control" placeholder="Search by title or description">
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 mb-4" id="filter-buttons">
+                        <button type="button" class="btn btn-filter active" data-filter="all">All Tasks</button>
+                        <button type="button" class="btn btn-filter" data-filter="active">Active</button>
+                        <button type="button" class="btn btn-filter" data-filter="completed">Completed</button>
+                    </div>
+
+                    <p id="loading-state" class="small text-secondary mb-3">Loading tasks...</p>
+
+                    <div id="task-list" class="task-list"></div>
+
+                    <div id="empty-state" class="empty-state text-center py-5" hidden>
+                        <h3 class="h5 mb-2">No tasks to show</h3>
+                        <p class="text-secondary mb-0" id="empty-state-text">Create your first task to get started.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast-container position-fixed top-0 end-0 p-3">
+    <div id="feedback-toast" class="toast toast-shell align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toast-message">Task saved successfully.</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
+
